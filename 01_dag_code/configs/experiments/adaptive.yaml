@@ -1,0 +1,10 @@
+name: adaptive
+strategy: adaptive
+alpha: 1.0
+beta: 0.2
+gamma: 5.0
+quality_threshold: 0.75
+skip_threshold: 0.35
+confidence_expand_below: 0.4
+confidence_prune_above: 0.92
+use_mock: true

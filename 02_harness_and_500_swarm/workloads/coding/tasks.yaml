@@ -1,0 +1,3 @@
+tasks:
+  - Review scheduler.py for race conditions
+  - Analyze auth refactor blast radius

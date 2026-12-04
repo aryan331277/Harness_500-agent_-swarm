@@ -1,0 +1,47 @@
+name: CI / Static Analysis & Verification
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+    branches: [main, master]
+
+jobs:
+  test-and-verify:
+    name: Test, Invariants & Static Analysis
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.10", "3.11", "3.12"]
+
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Set up Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: "pip"
+
+      - name: Install Dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e .[dev]
+
+      - name: Run Environment & Doctor Diagnostic
+        run: |
+          python -m cli.main doctor
+
+      - name: Lint with Ruff (Static Analysis)
+        run: |
+          python -m pip install ruff
+          ruff check .
+
+      - name: Run Test Suite & DAG Invariant Verification
+        run: |
+          python -m cli.main verify --json
+
+      - name: Run Full Pytest Suite with Coverage
+        run: |
+          pytest -q --cov=harness tests/

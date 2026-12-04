@@ -1,0 +1,43 @@
+models:
+  mock-cheap:
+    input_price_per_1k: 0.0001
+    output_price_per_1k: 0.0002
+    expected_latency_ms: 300
+    quality: {extraction: 0.9, classification: 0.88, summarization: 0.8, reasoning: 0.55, verification: 0.6, synthesis: 0.6, coding: 0.55}
+  mock-medium:
+    input_price_per_1k: 0.0005
+    output_price_per_1k: 0.001
+    expected_latency_ms: 800
+    quality: {extraction: 0.93, classification: 0.92, summarization: 0.88, reasoning: 0.78, verification: 0.8, synthesis: 0.8, coding: 0.78}
+  mock-strong:
+    input_price_per_1k: 0.002
+    output_price_per_1k: 0.006
+    expected_latency_ms: 2000
+    quality: {extraction: 0.96, classification: 0.95, summarization: 0.94, reasoning: 0.94, verification: 0.93, synthesis: 0.93, coding: 0.9}
+  # real Groq models (prices approx, USD per 1k tokens — override as needed)
+  openai/gpt-oss-120b:
+    input_price_per_1k: 0.00015
+    output_price_per_1k: 0.0006
+    expected_latency_ms: 1500
+    quality: {extraction: 0.9, classification: 0.9, summarization: 0.88, reasoning: 0.85, verification: 0.85, synthesis: 0.87, coding: 0.82}
+  qwen/qwen3.8-27b:
+    input_price_per_1k: 0.00005
+    output_price_per_1k: 0.00008
+    expected_latency_ms: 350
+    quality: {extraction: 0.92, classification: 0.90, summarization: 0.88, reasoning: 0.85, verification: 0.85, synthesis: 0.88, coding: 0.85}
+  openai/gpt-oss-20b:
+    input_price_per_1k: 0.00005
+    output_price_per_1k: 0.00008
+    expected_latency_ms: 400
+    quality: {extraction: 0.85, classification: 0.83, summarization: 0.75, reasoning: 0.5, verification: 0.55, synthesis: 0.55, coding: 0.5}
+
+tiers:
+  cheap: mock-cheap
+  medium: mock-medium
+  strong: mock-strong
+  cheap_real: qwen/qwen3.8-27b
+  strong_real: openai/gpt-oss-120b
+  lead: openai/gpt-oss-120b
+  swarm: qwen/qwen3.8-27b
+  lead_mock: mock-strong
+  swarm_mock: mock-cheap

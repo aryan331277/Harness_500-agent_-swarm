@@ -1,0 +1,15 @@
+# .agentignore — Patterns and paths agents should avoid modifying or committing
+
+# Runtime and transient outputs
+runs/*.json
+.cache/
+.pytest_cache/
+*.pyc
+__pycache__/
+.env.backup
+temp*
+scratch/
+
+# Core invariants (modify only when explicitly directed)
+harness/core/graph.py
+harness/core/state.py

@@ -1,0 +1,396 @@
+{
+  "nodes": [
+    {
+      "id": "extract_user_activity_logs",
+      "description": "Extract raw user activity logs for the last quarter",
+      "task_type": "extraction",
+      "dependencies": [],
+      "model_policy": "cheap",
+      "model_assigned": null,
+      "estimated_difficulty": 0.3,
+      "optional": false,
+      "skip_policy": "expected_value",
+      "verification_required": false,
+      "timeout": 60,
+      "max_retries": 1,
+      "provides": [
+        "activity_logs"
+      ],
+      "requires": [],
+      "intent_relevance": 1.0
+    },
+    {
+      "id": "extract_churn_records",
+      "description": "Extract churn records indicating which users cancelled subscriptions",
+      "task_type": "extraction",
+      "dependencies": [],
+      "model_policy": "cheap",
+      "model_assigned": null,
+      "estimated_difficulty": 0.3,
+      "optional": false,
+      "skip_policy": "expected_value",
+      "verification_required": false,
+      "timeout": 60,
+      "max_retries": 1,
+      "provides": [
+        "churn_records"
+      ],
+      "requires": [],
+      "intent_relevance": 1.0
+    },
+    {
+      "id": "extract_product_usage_metrics",
+      "description": "Extract aggregated product usage metrics (sessions, feature usage, etc.)",
+      "task_type": "extraction",
+      "dependencies": [],
+      "model_policy": "cheap",
+      "model_assigned": null,
+      "estimated_difficulty": 0.4,
+      "optional": false,
+      "skip_policy": "expected_value",
+      "verification_required": false,
+      "timeout": 60,
+      "max_retries": 1,
+      "provides": [
+        "usage_metrics"
+      ],
+      "requires": [],
+      "intent_relevance": 1.0
+    },
+    {
+      "id": "extract_customer_support_tickets",
+      "description": "Extract customer support tickets and complaint logs from the quarter",
+      "task_type": "extraction",
+      "dependencies": [],
+      "model_policy": "cheap",
+      "model_assigned": null,
+      "estimated_difficulty": 0.4,
+      "optional": false,
+      "skip_policy": "expected_value",
+      "verification_required": false,
+      "timeout": 60,
+      "max_retries": 1,
+      "provides": [
+        "support_tickets"
+      ],
+      "requires": [],
+      "intent_relevance": 0.9
+    },
+    {
+      "id": "extract_survey_feedback",
+      "description": "Extract results of user surveys and NPS feedback collected",
+      "task_type": "extraction",
+      "dependencies": [],
+      "model_policy": "cheap",
+      "model_assigned": null,
+      "estimated_difficulty": 0.4,
+      "optional": false,
+      "skip_policy": "expected_value",
+      "verification_required": false,
+      "timeout": 60,
+      "max_retries": 1,
+      "provides": [
+        "survey_feedback"
+      ],
+      "requires": [],
+      "intent_relevance": 0.9
+    },
+    {
+      "id": "extract_market_competitor_changes",
+      "description": "Extract publicly available data on competitor product releases and market shifts",
+      "task_type": "extraction",
+      "dependencies": [],
+      "model_policy": "cheap",
+      "model_assigned": null,
+      "estimated_difficulty": 0.5,
+      "optional": false,
+      "skip_policy": "expected_value",
+      "verification_required": false,
+      "timeout": 60,
+      "max_retries": 1,
+      "provides": [
+        "competitor_changes"
+      ],
+      "requires": [],
+      "intent_relevance": 0.7
+    },
+    {
+      "id": "classify_user_segments",
+      "description": "Classify users into segments (e.g., plan tier, usage intensity, cohort) using logs and metrics",
+      "task_type": "classification",
+      "dependencies": [
+        "extract_user_activity_logs",
+        "extract_product_usage_metrics",
+        "extract_churn_records"
+      ],
+      "model_policy": "cheap",
+      "model_assigned": null,
+      "estimated_difficulty": 0.5,
+      "optional": false,
+      "skip_policy": "expected_value",
+      "verification_required": false,
+      "timeout": 60,
+      "max_retries": 1,
+      "provides": [
+        "user_segments"
+      ],
+      "requires": [
+        "activity_logs",
+        "usage_metrics",
+        "churn_records"
+      ],
+      "intent_relevance": 1.0
+    },
+    {
+      "id": "code_compute_retention_by_segment",
+      "description": "Compute retention rates per user segment and identify the magnitude of drop",
+      "task_type": "coding",
+      "dependencies": [
+        "classify_user_segments",
+        "extract_churn_records",
+        "extract_product_usage_metrics"
+      ],
+      "model_policy": "auto",
+      "model_assigned": null,
+      "estimated_difficulty": 0.6,
+      "optional": false,
+      "skip_policy": "expected_value",
+      "verification_required": false,
+      "timeout": 120,
+      "max_retries": 1,
+      "provides": [
+        "segment_retention"
+      ],
+      "requires": [
+        "user_segments",
+        "churn_records",
+        "usage_metrics"
+      ],
+      "intent_relevance": 1.0
+    },
+    {
+      "id": "reason_identify_anomalies",
+      "description": "Identify segments or time windows with anomalous retention drops",
+      "task_type": "reasoning",
+      "dependencies": [
+        "code_compute_retention_by_segment"
+      ],
+      "model_policy": "strong",
+      "model_assigned": null,
+      "estimated_difficulty": 0.6,
+      "optional": false,
+      "skip_policy": "expected_value",
+      "verification_required": false,
+      "timeout": 90,
+      "max_retries": 1,
+      "provides": [
+        "anomalies"
+      ],
+      "requires": [
+        "segment_retention"
+      ],
+      "intent_relevance": 1.0
+    },
+    {
+      "id": "reason_hypothesize_internal_causes",
+      "description": "Generate hypotheses for internal product issues causing the anomalies (e.g., bugs, UI changes)",
+      "task_type": "reasoning",
+      "dependencies": [
+        "reason_identify_anomalies",
+        "extract_customer_support_tickets",
+        "extract_survey_feedback"
+      ],
+      "model_policy": "strong",
+      "model_assigned": null,
+      "estimated_difficulty": 0.7,
+      "optional": false,
+      "skip_policy": "expected_value",
+      "verification_required": false,
+      "timeout": 120,
+      "max_retries": 1,
+      "provides": [
+        "internal_hypotheses"
+      ],
+      "requires": [
+        "anomalies",
+        "support_tickets",
+        "survey_feedback"
+      ],
+      "intent_relevance": 0.95
+    },
+    {
+      "id": "reason_hypothesize_external_causes",
+      "description": "Generate hypotheses for external factors (e.g., competitor moves, market trends) affecting retention",
+      "task_type": "reasoning",
+      "dependencies": [
+        "reason_identify_anomalies",
+        "extract_market_competitor_changes"
+      ],
+      "model_policy": "strong",
+      "model_assigned": null,
+      "estimated_difficulty": 0.7,
+      "optional": false,
+      "skip_policy": "expected_value",
+      "verification_required": false,
+      "timeout": 120,
+      "max_retries": 1,
+      "provides": [
+        "external_hypotheses"
+      ],
+      "requires": [
+        "anomalies",
+        "competitor_changes"
+      ],
+      "intent_relevance": 0.85
+    },
+    {
+      "id": "verification_test_hypotheses",
+      "description": "Statistically test each hypothesis against the data to validate or reject them",
+      "task_type": "verification",
+      "dependencies": [
+        "reason_hypothesize_internal_causes",
+        "reason_hypothesize_external_causes",
+        "extract_product_usage_metrics"
+      ],
+      "model_policy": "strong",
+      "model_assigned": null,
+      "estimated_difficulty": 0.8,
+      "optional": false,
+      "skip_policy": "expected_value",
+      "verification_required": true,
+      "timeout": 180,
+      "max_retries": 1,
+      "provides": [
+        "validated_hypotheses"
+      ],
+      "requires": [
+        "internal_hypotheses",
+        "external_hypotheses",
+        "usage_metrics"
+      ],
+      "intent_relevance": 1.0
+    },
+    {
+      "id": "code_deep_analysis_scripts",
+      "description": "Run custom deep\u2011dive analyses (e.g., cohort survival curves, feature\u2011level drop-offs)",
+      "task_type": "coding",
+      "dependencies": [
+        "extract_user_activity_logs",
+        "extract_product_usage_metrics"
+      ],
+      "model_policy": "auto",
+      "model_assigned": null,
+      "estimated_difficulty": 0.7,
+      "optional": true,
+      "skip_policy": "expected_value",
+      "verification_required": false,
+      "timeout": 180,
+      "max_retries": 1,
+      "provides": [
+        "deep_analysis_results"
+      ],
+      "requires": [
+        "activity_logs",
+        "usage_metrics"
+      ],
+      "intent_relevance": 0.3
+    },
+    {
+      "id": "synthesize_root_cause_report",
+      "description": "Aggregate validated hypotheses and deep\u2011analysis insights into a concise root\u2011cause report",
+      "task_type": "synthesis",
+      "dependencies": [
+        "verification_test_hypotheses"
+      ],
+      "model_policy": "strong",
+      "model_assigned": null,
+      "estimated_difficulty": 0.9,
+      "optional": false,
+      "skip_policy": "expected_value",
+      "verification_required": false,
+      "timeout": 240,
+      "max_retries": 1,
+      "provides": [
+        "root_cause_report"
+      ],
+      "requires": [
+        "validated_hypotheses"
+      ],
+      "intent_relevance": 1.0
+    }
+  ],
+  "edges": [
+    [
+      "extract_user_activity_logs",
+      "classify_user_segments"
+    ],
+    [
+      "extract_user_activity_logs",
+      "code_deep_analysis_scripts"
+    ],
+    [
+      "extract_churn_records",
+      "classify_user_segments"
+    ],
+    [
+      "extract_churn_records",
+      "code_compute_retention_by_segment"
+    ],
+    [
+      "extract_product_usage_metrics",
+      "classify_user_segments"
+    ],
+    [
+      "extract_product_usage_metrics",
+      "code_compute_retention_by_segment"
+    ],
+    [
+      "extract_product_usage_metrics",
+      "verification_test_hypotheses"
+    ],
+    [
+      "extract_product_usage_metrics",
+      "code_deep_analysis_scripts"
+    ],
+    [
+      "extract_customer_support_tickets",
+      "reason_hypothesize_internal_causes"
+    ],
+    [
+      "extract_survey_feedback",
+      "reason_hypothesize_internal_causes"
+    ],
+    [
+      "extract_market_competitor_changes",
+      "reason_hypothesize_external_causes"
+    ],
+    [
+      "classify_user_segments",
+      "code_compute_retention_by_segment"
+    ],
+    [
+      "code_compute_retention_by_segment",
+      "reason_identify_anomalies"
+    ],
+    [
+      "reason_identify_anomalies",
+      "reason_hypothesize_internal_causes"
+    ],
+    [
+      "reason_identify_anomalies",
+      "reason_hypothesize_external_causes"
+    ],
+    [
+      "reason_hypothesize_internal_causes",
+      "verification_test_hypotheses"
+    ],
+    [
+      "reason_hypothesize_external_causes",
+      "verification_test_hypotheses"
+    ],
+    [
+      "verification_test_hypotheses",
+      "synthesize_root_cause_report"
+    ]
+  ]
+}

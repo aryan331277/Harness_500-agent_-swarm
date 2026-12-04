@@ -1,0 +1,8 @@
+default_budget:
+  max_tokens: 500000
+  max_cost_usd: 10.0
+  max_latency_ms: 300000
+branch_budgets:
+  research: 10000
+  analysis: 8000
+  synthesis: 5000

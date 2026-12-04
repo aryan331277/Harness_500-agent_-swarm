@@ -1,0 +1,171 @@
+task: "Full security audit of an authentication module — identify vulnerabilities, assess risk, and produce a remediation plan"
+
+nodes:
+  - id: read_codebase
+    description: "Read and map the auth module structure: files, entry points, middleware, session handling"
+    task_type: extraction
+    dependencies: []
+    estimated_difficulty: 0.3
+    optional: false
+    intent_relevance: 1.0
+    verification_required: false
+    model_policy: cheap
+    timeout: 60
+    provides: [codebase_map]
+    requires: []
+
+  - id: identify_auth_flows
+    description: "Enumerate all authentication flows: login, logout, token refresh, password reset, OAuth callbacks"
+    task_type: extraction
+    dependencies: [read_codebase]
+    estimated_difficulty: 0.4
+    optional: false
+    intent_relevance: 1.0
+    verification_required: false
+    model_policy: cheap
+    timeout: 60
+    provides: [auth_flows]
+    requires: [codebase_map]
+
+  - id: check_injection
+    description: "Scan for SQL injection, NoSQL injection, and command injection in auth queries and input handling"
+    task_type: reasoning
+    dependencies: [read_codebase]
+    estimated_difficulty: 0.7
+    optional: false
+    intent_relevance: 1.0
+    verification_required: true
+    model_policy: strong
+    timeout: 90
+    provides: [injection_findings]
+    requires: [codebase_map]
+
+  - id: check_session_management
+    description: "Audit session token generation, storage, expiry, and revocation for weaknesses"
+    task_type: reasoning
+    dependencies: [identify_auth_flows]
+    estimated_difficulty: 0.65
+    optional: false
+    intent_relevance: 1.0
+    verification_required: true
+    model_policy: strong
+    timeout: 90
+    provides: [session_findings]
+    requires: [auth_flows]
+
+  - id: check_password_policy
+    description: "Evaluate password hashing algorithms, salting, iteration counts, and reset flow security"
+    task_type: reasoning
+    dependencies: [identify_auth_flows]
+    estimated_difficulty: 0.55
+    optional: false
+    intent_relevance: 1.0
+    verification_required: true
+    model_policy: medium
+    timeout: 75
+    provides: [password_findings]
+    requires: [auth_flows]
+
+  - id: check_oauth_oidc
+    description: "Audit OAuth2 / OIDC implementation: state param, PKCE, token validation, scope enforcement"
+    task_type: reasoning
+    dependencies: [identify_auth_flows]
+    estimated_difficulty: 0.75
+    optional: true
+    intent_relevance: 0.7
+    verification_required: true
+    model_policy: strong
+    timeout: 90
+    provides: [oauth_findings]
+    requires: [auth_flows]
+
+  - id: check_rate_limiting
+    description: "Check brute-force protection, account lockout, CAPTCHA, and login attempt throttling"
+    task_type: classification
+    dependencies: [read_codebase]
+    estimated_difficulty: 0.4
+    optional: false
+    intent_relevance: 1.0
+    verification_required: false
+    model_policy: cheap
+    timeout: 60
+    provides: [rate_limit_findings]
+    requires: [codebase_map]
+
+  - id: check_mfa
+    description: "Assess multi-factor authentication implementation and bypass risks"
+    task_type: reasoning
+    dependencies: [identify_auth_flows]
+    estimated_difficulty: 0.6
+    optional: true
+    intent_relevance: 0.75
+    verification_required: false
+    model_policy: medium
+    timeout: 75
+    provides: [mfa_findings]
+    requires: [auth_flows]
+
+  - id: check_logging_audit_trail
+    description: "Verify auth events are logged with sufficient detail for forensic investigation"
+    task_type: classification
+    dependencies: [read_codebase]
+    estimated_difficulty: 0.35
+    optional: true
+    intent_relevance: 0.6
+    verification_required: false
+    model_policy: cheap
+    timeout: 45
+    provides: [logging_findings]
+    requires: [codebase_map]
+
+  - id: dependency_cve_scan
+    description: "Identify known CVEs in auth-related dependencies (jwt libs, crypto libs, session stores)"
+    task_type: extraction
+    dependencies: [read_codebase]
+    estimated_difficulty: 0.3
+    optional: false
+    intent_relevance: 1.0
+    verification_required: false
+    model_policy: cheap
+    timeout: 60
+    provides: [cve_findings]
+    requires: [codebase_map]
+
+  - id: risk_scoring
+    description: "Score each finding by CVSS severity (Critical/High/Medium/Low) and exploitability"
+    task_type: classification
+    dependencies: [check_injection, check_session_management, check_password_policy, check_rate_limiting, dependency_cve_scan]
+    estimated_difficulty: 0.65
+    optional: false
+    intent_relevance: 1.0
+    verification_required: false
+    model_policy: medium
+    timeout: 75
+    provides: [risk_scores]
+    requires: [injection_findings, session_findings, password_findings, rate_limit_findings, cve_findings]
+
+  - id: remediation_plan
+    description: "Draft a prioritised remediation plan with code-level fixes and timeline estimates"
+    task_type: reasoning
+    dependencies: [risk_scoring, check_oauth_oidc, check_mfa, check_logging_audit_trail]
+    estimated_difficulty: 0.8
+    optional: false
+    intent_relevance: 1.0
+    verification_required: false
+    model_policy: strong
+    timeout: 120
+    provides: [remediation]
+    requires: [risk_scores, oauth_findings, mfa_findings, logging_findings]
+
+  - id: executive_summary
+    description: "Write an executive summary: top 3 critical risks, business impact, and immediate actions"
+    task_type: synthesis
+    dependencies: [remediation_plan]
+    estimated_difficulty: 0.6
+    optional: false
+    intent_relevance: 1.0
+    verification_required: false
+    model_policy: strong
+    timeout: 90
+    provides: [report]
+    requires: [remediation, risk_scores]

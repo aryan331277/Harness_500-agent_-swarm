@@ -1,0 +1,4 @@
+workloads:
+  research: {tasks: ["Compare vLLM, SGLang and TensorRT-LLM for LLM inference", "Survey open-source LLM serving stacks", "Analyze pricing of vector DBs"]}
+  coding: {tasks: ["Review repo for N+1 query bugs", "Analyze refactoring impact of auth module", "Detect race conditions in scheduler"]}
+  reasoning: {tasks: ["Synthesize conflicting benchmark claims", "Multi-hop evidence aggregation over 3 reports"]}

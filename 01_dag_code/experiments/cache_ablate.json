@@ -1,0 +1,98 @@
+{
+ "d3b249161a8d9ca5a63151308dad7b97": {
+  "finding": "[mock-cheap:c360ec8d] Finding based on: worker. Output: Finding, Evidence, Confidence (0-1). Be concise and factual.\nTask (research_overview, type=extraction): Broad research: Compare vLLM, SGLang and TensorRT-LLM for LLM inference\nDependencies context:\n(none) | ctx:You are a focused research worker. Output: Finding, Evidence",
+  "evidence": "[mock-cheap:c360ec8d] Finding based on: worker. Output: Finding, Evidence, Confidence (0-1). Be concise and factual.\nTask (research_overview, type=extraction): Broad research: Compare vLLM, SGLang and TensorRT-LLM for LLM inference\nDependencies context:\n(none) | ctx:You are a focused research worker. Output: Finding, Evidence",
+  "confidence": 0.65,
+  "tokens_in": 61,
+  "tokens_out": 140,
+  "model": "mock-cheap"
+ },
+ "684fde319a56a89f81a90b294127e9fe": {
+  "finding": "[mock-cheap:a0e71d57] Finding based on: You are a focused research worker. Output: Finding, Evidence, Confidence (0-1). Be concise and factual.\nTask (research_sglang, type=extraction): Deep research on sglang\nDependencies context:\n(none) | ctx:You are a focused research worker. Output: Finding, Evidence",
+  "evidence": "[mock-cheap:a0e71d57] Finding based on: You are a focused research worker. Output: Finding, Evidence, Confidence (0-1). Be concise and factual.\nTask (research_sglang, type=extraction): Deep research on sglang\nDependencies context:\n(none) | ctx:You are a focused research worker. Output: Finding, Evidence",
+  "confidence": 0.65,
+  "tokens_in": 49,
+  "tokens_out": 136,
+  "model": "mock-cheap"
+ },
+ "db2fedbed77c80806577cd2d2e2a68d2": {
+  "finding": "[mock-cheap:81b71381] Finding based on: You are a focused research worker. Output: Finding, Evidence, Confidence (0-1). Be concise and factual.\nTask (research_tensorrt_llm, type=extraction): Deep research on tensorrt-llm\nDependencies context:\n(none) | ctx:You are a focused research worker. Output: Finding, Evidence",
+  "evidence": "[mock-cheap:81b71381] Finding based on: You are a focused research worker. Output: Finding, Evidence, Confidence (0-1). Be concise and factual.\nTask (research_tensorrt_llm, type=extraction): Deep research on tensorrt-llm\nDependencies context:\n(none) | ctx:You are a focused research worker. Output: Finding, Evidence",
+  "confidence": 0.65,
+  "tokens_in": 52,
+  "tokens_out": 137,
+  "model": "mock-cheap"
+ },
+ "f0dfd2888e5c516bc098824fb37a176b": {
+  "finding": "[mock-cheap:64341370] Finding based on: You are a focused research worker. Output: Finding, Evidence, Confidence (0-1). Be concise and factual.\nTask (pricing_analysis, type=classification): Analyze pricing/cost tradeoffs\nDependencies context:\n(none) | ctx:You are a focused research worker. Output: Finding, Evidence",
+  "evidence": "[mock-cheap:64341370] Finding based on: You are a focused research worker. Output: Finding, Evidence, Confidence (0-1). Be concise and factual.\nTask (pricing_analysis, type=classification): Analyze pricing/cost tradeoffs\nDependencies context:\n(none) | ctx:You are a focused research worker. Output: Finding, Evidence",
+  "confidence": 0.65,
+  "tokens_in": 52,
+  "tokens_out": 137,
+  "model": "mock-cheap"
+ },
+ "945439bf8367e5537a41bc106efb9404": {
+  "finding": "[mock-strong:ac2ba16e] Finding based on: You are a focused research worker. Output: Finding, Evidence, Confidence (0-1). Be concise and factual.\nTask (benchmark_analysis, type=reasoning): Compare benchmarks and claims\nDependencies context:\n(none) | ctx:You are a focused research worker. Output: Finding, Evidence",
+  "evidence": "[mock-strong:ac2ba16e] Finding based on: You are a focused research worker. Output: Finding, Evidence, Confidence (0-1). Be concise and factual.\nTask (benchmark_analysis, type=reasoning): Compare benchmarks and claims\nDependencies context:\n(none) | ctx:You are a focused research worker. Output: Finding, Evidence",
+  "confidence": 0.7,
+  "tokens_in": 51,
+  "tokens_out": 137,
+  "model": "mock-strong"
+ },
+ "36fa9a32bc987e4d41f07e18a4dba4f3": {
+  "finding": "[mock-cheap:ad426b20] Finding based on:  factual.\nTask (research_overview, type=extraction): Broad research: Compare vLLM, SGLang and TensorRT-LLM for LLM inference\nDependencies context:\n(none) | ctx:You are a focused research worker. Output: Finding, Evidence | ctx:You are a focused research worker. Output: Finding, Evidence",
+  "evidence": "[research_overview] [mock-cheap:c360ec8d] Finding based on: worker. Output: Finding, Evidence, Confidence (0-1). Be concise and factual.\nTask (research_overview, type=extraction): Broad research: Compare vLLM, SGLang and TensorRT-LLM for LLM inference\nDependencies context:\n(none) | ctx:You are a focused research worker. Output: Finding, Evidence",
+  "confidence": 0.65,
+  "tokens_in": 133,
+  "tokens_out": 164,
+  "model": "mock-cheap"
+ },
+ "f1a4fb335732f2ef486e7578dd617675": {
+  "finding": "[mock-strong:cd8c3434] Finding based on: Evidence, Confidence (0-1). Be concise and factual.\nTask (benchmark_analysis, type=reasoning): Compare benchmarks and claims\nDependencies context:\n(none) | ctx:You are a focused research worker. Output: Finding, Evidence | ctx:You are a focused research worker. Output: Finding, Evidence",
+  "evidence": "[benchmark_analysis] [mock-strong:ac2ba16e] Finding based on: You are a focused research worker. Output: Finding, Evidence, Confidence (0-1). Be concise and factual.\nTask (benchmark_analysis, type=reasoning): Compare benchmarks and claims\nDependencies context:\n(none) | ctx:You are a focused research worker. Output: Finding, Evidence",
+  "confidence": 0.7,
+  "tokens_in": 129,
+  "tokens_out": 163,
+  "model": "mock-strong"
+ },
+ "813409532e458e782be94877f5834bd5": {
+  "finding": "[mock-cheap:1eb5d6c5] Finding based on: : Compare vLLM, SGLang and TensorRT-LLM for LLM inference\nDependencies context:\n(none) | ctx:You are a focused research worker. Output: Finding, Evidence | ctx:You are a focused research worker. Output: Finding, Evidence | ctx:You are a focused research worker. Output: Finding, Evidence",
+  "evidence": "[research_vllm] [mock-cheap:ad426b20] Finding based on:  factual.\nTask (research_overview, type=extraction): Broad research: Compare vLLM, SGLang and TensorRT-LLM for LLM inference\nDependencies context:\n(none) | ctx:You are a focused research worker. Output: Finding, Evidence | ctx:You are a focused research worker. Output: Finding, Evidence",
+  "confidence": 0.65,
+  "tokens_in": 133,
+  "tokens_out": 164,
+  "model": "mock-cheap"
+ },
+ "05328525c870d5dc574e3d481444336a": {
+  "finding": "[mock-cheap:4dffdfc1] Finding based on: ies context:\n(none) | ctx:You are a focused research worker. Output: Finding, Evidence | ctx:You are a focused research worker. Output: Finding, Evidence | ctx:You are a focused research worker. Output: Finding, Evidence | ctx:You are a focused research worker. Output: Finding, Evidence",
+  "evidence": "[research_sglang] [mock-cheap:1eb5d6c5] Finding based on: : Compare vLLM, SGLang and TensorRT-LLM for LLM inference\nDependencies context:\n(none) | ctx:You are a focused research worker. Output: Finding, Evidence | ctx:You are a focused research worker. Output: Finding, Evidence | ctx:You are a focused research worker. Output: Finding, Evidence",
+  "confidence": 0.65,
+  "tokens_in": 137,
+  "tokens_out": 165,
+  "model": "mock-cheap"
+ },
+ "e9e1ab259812613086f4924f37ba4eb8": {
+  "finding": "[mock-cheap:b6a96fdb] Finding based on: : Finding, Evidence | ctx:You are a focused research worker. Output: Finding, Evidence | ctx:You are a focused research worker. Output: Finding, Evidence | ctx:You are a focused research worker. Output: Finding, Evidence | ctx:You are a focused research worker. Output: Finding, Evidence",
+  "evidence": "[research_tensorrt_llm] [mock-cheap:4dffdfc1] Finding based on: ies context:\n(none) | ctx:You are a focused research worker. Output: Finding, Evidence | ctx:You are a focused research worker. Output: Finding, Evidence | ctx:You are a focused research worker. Output: Finding, Evidence | ctx:You are a focused research worker. Output: Finding, Evidence",
+  "confidence": 0.65,
+  "tokens_in": 138,
+  "tokens_out": 166,
+  "model": "mock-cheap"
+ },
+ "85758b6a2ee30fd240a727ccb9abf524": {
+  "finding": "[mock-strong:8c9a33da] Finding based on: : Finding, Evidence | ctx:You are a focused research worker. Output: Finding, Evidence | ctx:You are a focused research worker. Output: Finding, Evidence | ctx:You are a focused research worker. Output: Finding, Evidence | ctx:You are a focused research worker. Output: Finding, Evidence",
+  "evidence": "[pricing_analysis] [mock-cheap:b6a96fdb] Finding based on: : Finding, Evidence | ctx:You are a focused research worker. Output: Finding, Evidence | ctx:You are a focused research worker. Output: Finding, Evidence | ctx:You are a focused research worker. Output: Finding, Evidence | ctx:You are a focused research worker. Output: Finding, Evidence",
+  "confidence": 0.7,
+  "tokens_in": 136,
+  "tokens_out": 165,
+  "model": "mock-strong"
+ },
+ "6ba62c6dde002f76f875bf16e97a18f0": {
+  "finding": "[mock-strong:e461cc3e] Finding based on: : Finding, Evidence | ctx:You are a focused research worker. Output: Finding, Evidence | ctx:You are a focused research worker. Output: Finding, Evidence | ctx:You are a focused research worker. Output: Finding, Evidence | ctx:You are a focused research worker. Output: Finding, Evidence",
+  "evidence": "[benchmark_analysis] [mock-strong:8c9a33da] Finding based on: : Finding, Evidence | ctx:You are a focused research worker. Output: Finding, Evidence | ctx:You are a focused research worker. Output: Finding, Evidence | ctx:You are a focused research worker. Output: Finding, Evidence | ctx:You are a focused research worker. Output: Finding, Evidence",
+  "confidence": 0.7,
+  "tokens_in": 133,
+  "tokens_out": 164,
+  "model": "mock-strong"
+ }
+}

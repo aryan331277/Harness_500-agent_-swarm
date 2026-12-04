@@ -1,0 +1,8 @@
+name: optimized
+strategy: optimized
+alpha: 1.0
+beta: 0.2
+gamma: 5.0
+quality_threshold: 0.75
+skip_threshold: 0.35
+use_mock: true

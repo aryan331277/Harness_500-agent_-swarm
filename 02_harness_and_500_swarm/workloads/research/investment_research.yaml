@@ -1,0 +1,171 @@
+task: "Comprehensive investment research report on Nvidia: business model, competitive moat, financials, risks, and 12-month price target"
+
+nodes:
+  - id: company_overview
+    description: "Summarise Nvidia's business segments, revenue breakdown, and market position as of latest filings"
+    task_type: extraction
+    dependencies: []
+    estimated_difficulty: 0.3
+    optional: false
+    intent_relevance: 1.0
+    verification_required: false
+    model_policy: cheap
+    timeout: 60
+    provides: [company_overview]
+    requires: []
+
+  - id: datacenter_segment
+    description: "Deep dive into the Data Center segment: H100/H200 adoption, hyperscaler demand, inference vs training split"
+    task_type: extraction
+    dependencies: [company_overview]
+    estimated_difficulty: 0.5
+    optional: false
+    intent_relevance: 1.0
+    verification_required: true
+    model_policy: medium
+    timeout: 75
+    provides: [datacenter_profile]
+    requires: [company_overview]
+
+  - id: gaming_segment
+    description: "Analyse the Gaming segment: RTX cycle, GPU ASP trends, console licensing, and market share vs AMD/Intel"
+    task_type: extraction
+    dependencies: [company_overview]
+    estimated_difficulty: 0.45
+    optional: false
+    intent_relevance: 1.0
+    verification_required: false
+    model_policy: cheap
+    timeout: 60
+    provides: [gaming_profile]
+    requires: [company_overview]
+
+  - id: automotive_robotics
+    description: "Assess Nvidia's automotive (DRIVE) and robotics (Isaac) pipeline, design wins, and TAM"
+    task_type: extraction
+    dependencies: [company_overview]
+    estimated_difficulty: 0.5
+    optional: true
+    intent_relevance: 0.8
+    verification_required: false
+    model_policy: cheap
+    timeout: 60
+    provides: [auto_profile]
+    requires: [company_overview]
+
+  - id: competitive_landscape
+    description: "Map competitive threats: AMD MI300X, Intel Gaudi, Google TPU, AWS Trainium, custom silicon from hyperscalers"
+    task_type: reasoning
+    dependencies: [datacenter_segment]
+    estimated_difficulty: 0.7
+    optional: false
+    intent_relevance: 1.0
+    verification_required: true
+    model_policy: strong
+    timeout: 90
+    provides: [competitive_map]
+    requires: [datacenter_profile]
+
+  - id: moat_analysis
+    description: "Evaluate Nvidia's competitive moat: CUDA ecosystem lock-in, software stack (cuDNN, TensorRT, NIM), supply chain"
+    task_type: reasoning
+    dependencies: [datacenter_segment, competitive_landscape]
+    estimated_difficulty: 0.75
+    optional: false
+    intent_relevance: 1.0
+    verification_required: true
+    model_policy: strong
+    timeout: 90
+    provides: [moat_assessment]
+    requires: [datacenter_profile, competitive_map]
+
+  - id: financial_analysis
+    description: "Analyse last 4 quarters: revenue growth, gross margin expansion, R&D spend, FCF, and balance sheet strength"
+    task_type: extraction
+    dependencies: [company_overview]
+    estimated_difficulty: 0.5
+    optional: false
+    intent_relevance: 1.0
+    verification_required: true
+    model_policy: medium
+    timeout: 75
+    provides: [financials]
+    requires: [company_overview]
+
+  - id: valuation_multiples
+    description: "Compute P/E, EV/EBITDA, P/S vs sector peers; assess whether current valuation is justified by growth"
+    task_type: reasoning
+    dependencies: [financial_analysis]
+    estimated_difficulty: 0.7
+    optional: false
+    intent_relevance: 1.0
+    verification_required: true
+    model_policy: strong
+    timeout: 90
+    provides: [valuation]
+    requires: [financials]
+
+  - id: risk_factors
+    description: "Identify top risks: export controls, customer concentration, AI capex cycle slowdown, geopolitical tensions"
+    task_type: classification
+    dependencies: [competitive_landscape, financial_analysis]
+    estimated_difficulty: 0.6
+    optional: false
+    intent_relevance: 1.0
+    verification_required: false
+    model_policy: medium
+    timeout: 75
+    provides: [risks]
+    requires: [competitive_map, financials]
+
+  - id: supply_chain_analysis
+    description: "Assess TSMC dependency, CoWoS packaging bottleneck, HBM supply from SK Hynix/Micron, lead times"
+    task_type: reasoning
+    dependencies: [datacenter_segment]
+    estimated_difficulty: 0.65
+    optional: true
+    intent_relevance: 0.85
+    verification_required: false
+    model_policy: medium
+    timeout: 75
+    provides: [supply_chain]
+    requires: [datacenter_profile]
+
+  - id: analyst_consensus
+    description: "Summarise Wall Street analyst consensus: price targets, buy/hold/sell split, key bull vs bear arguments"
+    task_type: summarization
+    dependencies: [valuation_multiples, risk_factors]
+    estimated_difficulty: 0.45
+    optional: true
+    intent_relevance: 0.7
+    verification_required: false
+    model_policy: cheap
+    timeout: 60
+    provides: [consensus]
+    requires: [valuation, risks]
+
+  - id: price_target
+    description: "Derive a 12-month price target using DCF and comparables; state bull/base/bear case"
+    task_type: reasoning
+    dependencies: [valuation_multiples, moat_analysis, risk_factors, supply_chain_analysis]
+    estimated_difficulty: 0.85
+    optional: false
+    intent_relevance: 1.0
+    verification_required: true
+    model_policy: strong
+    timeout: 120
+    provides: [price_target]
+    requires: [valuation, moat_assessment, risks, supply_chain]
+
+  - id: investment_thesis
+    description: "Write the full investment report: executive summary, thesis, risks, catalysts, and price target"
+    task_type: synthesis
+    dependencies: [price_target, analyst_consensus, automotive_robotics, gaming_segment]
+    estimated_difficulty: 0.8
+    optional: false
+    intent_relevance: 1.0
+    verification_required: false
+    model_policy: strong
+    timeout: 120
+    provides: [report]
+    requires: [price_target, consensus, auto_profile, gaming_profile]

@@ -1,0 +1,36 @@
+# Secrets & Environment
+.env
+.env.*
+!.env.example
+.env.backup
+.env.local
+
+# Python runtime & caches
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.venv/
+env/
+venv/
+.pytest_cache/
+.coverage
+htmlcov/
+.mypy_cache/
+.ruff_cache/
+
+# Harness execution logs & runs
+runs/
+swarm_runs/
+swarm_live.log
+*.log
+
+# Build & transient output
+build_output/
+dist/
+build/
+*.egg-info/
+scratch/
+
+# Plots & analysis
+analysis/plots/

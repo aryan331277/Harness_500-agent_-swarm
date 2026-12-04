@@ -1,0 +1,83 @@
+{
+  "version": "1.0.0",
+  "project": "adaptive-agent-harness",
+  "features": [
+    {
+      "id": "FEAT-01",
+      "name": "Org Chart Swarm",
+      "cli_command": "run --mode team --agents <N>",
+      "modules": ["harness.planning.org_chart_planner", "harness.execution.scheduler"],
+      "description": "5-department swarm (Research, Data, QA, Build, Editorial) fanning out to 150-300 micro-agents"
+    },
+    {
+      "id": "FEAT-02",
+      "name": "Workflow DAG Planning",
+      "cli_command": "run --workflow <path>",
+      "modules": ["harness.planning.workflow_loader"],
+      "description": "Deterministic DAG loading from declarative YAML/JSON files"
+    },
+    {
+      "id": "FEAT-03",
+      "name": "LLM Dynamic Planning",
+      "cli_command": "plan --mode llm --task '<task>'",
+      "modules": ["harness.planning.llm_planner"],
+      "description": "Dynamic task decomposition into a DAG using Groq reasoning models"
+    },
+    {
+      "id": "FEAT-04",
+      "name": "DAG Optimization & Routing",
+      "cli_command": "optimize --graph-path <path>",
+      "modules": ["harness.optimization.optimizer", "harness.optimization.routing", "harness.optimization.pruning"],
+      "description": "Transitive edge reduction, cost-latency-quality model tier routing, and EV pruning"
+    },
+    {
+      "id": "FEAT-05",
+      "name": "Multi-Key Rate Limiter",
+      "cli_command": "run --no-mock",
+      "modules": ["harness.models.client"],
+      "description": "Sliding-window RPM limiter, header inspection, and auto-scaling multi-key pool"
+    },
+    {
+      "id": "FEAT-06",
+      "name": "Adaptive Execution Engine",
+      "cli_command": "run --strategy adaptive",
+      "modules": ["harness.execution.scheduler", "harness.execution.adaptive"],
+      "description": "Wave-based async scheduler, live telemetry, timeout rerouting, and QA critique loops"
+    },
+    {
+      "id": "FEAT-07",
+      "name": "Verification & QA Bounce-Back",
+      "cli_command": "run",
+      "modules": ["harness.verification.verifier"],
+      "description": "Semantic verification of node outputs and critique bounce-backs to upstream nodes"
+    },
+    {
+      "id": "FEAT-08",
+      "name": "Budget & Cache Gates",
+      "cli_command": "run --cache --budget",
+      "modules": ["harness.cache.cache"],
+      "description": "Hard token & dollar budgets, exact and semantic Jaccard deduplication cache"
+    },
+    {
+      "id": "FEAT-09",
+      "name": "Ablation & Benchmarking",
+      "cli_command": "ablate",
+      "modules": ["cli.main"],
+      "description": "Pareto frontier analysis and component-level ablation measurement"
+    },
+    {
+      "id": "FEAT-10",
+      "name": "Agent Health & Verification",
+      "cli_command": "verify",
+      "modules": ["cli.main"],
+      "description": "Automated doctor checks, test suite execution, and machine-readable verification receipts"
+    },
+    {
+      "id": "FEAT-11",
+      "name": "Execution Profiling & Counterfactual Evals",
+      "cli_command": "eval / counterfactual",
+      "modules": ["evals.profiler", "evals.counterfactual"],
+      "description": "Weighted critical-path analysis, agent profiling, communication overhead, concurrency analysis, cost-latency tradeoffs, and 6-config counterfactual simulation"
+    }
+  ]
+}
